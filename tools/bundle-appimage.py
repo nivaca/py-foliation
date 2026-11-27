@@ -43,7 +43,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "build" / "release"  # (not dist/, which keeps only the RPM)
+DIST = ROOT / "build" / "release"  # (no a dist/, que guarda solo el RPM y el paquete del código)
 EXAMPLE = ROOT / "docs" / "example" / "numbers-100.pdf"  # (for the smoke test)
 APP_ID = "py-foliation"
 ARCH = "x86_64"

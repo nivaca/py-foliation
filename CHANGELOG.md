@@ -36,12 +36,14 @@ AppImages and RPMs, are on
   process of its own, as many as there are processors, the slowest first.
   `tools/release.py` and the RPM's `%check` run them so, instead of one
   pytest for them all.
-- Only the RPM is kept here: `tools/release.py` makes and signs the wheel,
-  the source package, the AppImage and `SHA256SUMS` in `build/release/`
-  (not `dist/`), and the deposit for Zenodo in `build/zenodo/`, publishes
-  them from there and deletes both at the end. `tools/bundle-appimage.py`
-  writes to `build/release/` by default; `dist/` keeps only the copy of the
-  RPM that `packaging/build-rpm.sh` leaves there.
+- Only the RPM and the source package are kept here, in `dist/`, the
+  newest of each: `tools/release.py` makes and signs the wheel, the source
+  package, the AppImage and `SHA256SUMS` in `build/release/`, and the
+  deposit for Zenodo in `build/zenodo/`, publishes them from there, copies
+  the source package (`.tar.gz`) to `dist/` (in place of older ones) and
+  deletes both folders at the end. `tools/bundle-appimage.py` writes to
+  `build/release/` by default; `packaging/build-rpm.sh` leaves a copy of the
+  RPM in `dist/`.
 
 ## 1.0.3 — 2026-11-22
 

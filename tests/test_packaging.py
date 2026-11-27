@@ -100,3 +100,33 @@ def test_metainfo_has_this_release():
 def test_metainfo_is_valid():
     r = subprocess.run(["appstreamcli", "validate", "--no-net", str(METAINFO)], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_keep_in_dist(tmp_path):
+    """dist/ keeps the newest source package, in place of older ones; anything else there stays."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("release", ROOT / "tools" / "release.py")
+    release = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(release)
+    out = tmp_path / "build" / "release"
+    out.mkdir(parents=True)
+    for made, _ in release.KEPT:
+        (tmp_path / made).write_text("new")
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "py_foliation-0.0.1.tar.gz").write_text("old")
+    (dist / "py-foliation-0.0.1-1.fc45.noarch.rpm").write_text("rpm")
+    assert release.keep_in_dist(tmp_path) == 0
+    names = sorted(p.name for p in dist.iterdir())
+    assert names == sorted(["py-foliation-0.0.1-1.fc45.noarch.rpm", Path(release.SDIST).name])
+
+
+def test_keep_in_dist_needs_the_files(tmp_path):
+    """Without the source package in build/release/, nothing is copied and it fails."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("release", ROOT / "tools" / "release.py")
+    release = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(release)
+    assert release.keep_in_dist(tmp_path) == 1
