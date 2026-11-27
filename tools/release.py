@@ -20,8 +20,9 @@ En orden, y cada paso solo si hace falta:
    copr-cli) y que la clave de firma esté en gpg;
 2. corre las pruebas (tools/test.py, cada archivo en un proceso propio, todos a la vez),
    salvo con --no-tests;
-3. hace el wheel y el paquete fuente (uv build) y la AppImage (tools/bundle-appimage.py)
-   en build/release/, salvo con --no-build (entonces usa los que haya en build/release/);
+3. hace el wheel y el paquete fuente (uv build), el ZIP del código (git archive) y la AppImage
+   (tools/bundle-appimage.py) en build/release/, salvo con --no-build (entonces usa los que haya
+   en build/release/);
    salvo con --no-rpm, también el RPM firmado en build/rpm/ (packaging/build-rpm.sh
    --sign, que comprueba su firma; gpg pide la frase de contraseña); luego firma cada
    archivo (tools/sign_release.py: FILE.asc, build/release/SHA256SUMS y su .asc) y
@@ -44,9 +45,9 @@ En orden, y cada paso solo si hace falta:
    --redo, los que ya estén allí se saltan, no se reemplazan.
 
 Hecha la versión, aquí solo quedan, en dist/, el RPM (que packaging/build-rpm.sh copia allí y deja
-también en build/rpm/) y el paquete del código (.tar.gz), cada uno en lugar de los de versiones
-anteriores; al final se borran build/release/ y build/zenodo/, porque las forjas y Zenodo ya tienen lo
-demás (el wheel, la AppImage, SHA256SUMS y todas las firmas).
+también en build/rpm/), el paquete del código (.tar.gz) y el ZIP del código, cada uno en lugar de los
+de versiones anteriores; al final se borran build/release/ y build/zenodo/, porque las forjas y Zenodo
+ya tienen lo demás (el wheel, la AppImage, SHA256SUMS y todas las firmas).
 
 Antes de hacer nada, muestra las órdenes que va a correr y pregunta; con --yes no
 pregunta, con --dry-run solo las muestra. Las notas de una versión nueva son las de
@@ -78,14 +79,14 @@ VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["versi
 TAG = f"v{VERSION}"
 TITLE = f"py-foliation {VERSION}"
 BRANCH = "main"
-# Lo que se publica se hace en build/release/, no en dist/: en local se guardan, en dist/, solo el RPM y el
-# paquete del código, la última versión de cada uno
+# Lo que se publica se hace en build/release/, no en dist/: en local se guardan, en dist/, solo el RPM, el
+# paquete del código y el ZIP, la última versión de cada uno
 OUT = "build/release"
 WHEEL = f"{OUT}/py_foliation-{VERSION}-py3-none-any.whl"
 SDIST = f"{OUT}/py_foliation-{VERSION}.tar.gz"
+ZIP = f"{OUT}/py-foliation-{VERSION}.zip"
 # The packages kept in dist/ (besides the RPM), the newest of each kind: (file, pattern of the older ones).
-# There is no ZIP in this release, so only the source package.
-KEPT = ((SDIST, "py_foliation-*.tar.gz"),)
+KEPT = ((SDIST, "py_foliation-*.tar.gz"), (ZIP, "py-foliation-*.zip"))
 APPIMAGE = f"{OUT}/py-foliation-{VERSION}-x86_64.AppImage"
 SPEC = "packaging/py-foliation.spec"
 PUBLIC_KEY = "packaging/RPM-GPG-KEY-py-foliation"  # (the public key published with every release)
@@ -229,6 +230,8 @@ class Release:
             return
         (ROOT / OUT).mkdir(parents=True, exist_ok=True)
         self.plan("Make the wheel and the source package", "uv", "build", "--out-dir", OUT)
+        self.plan("Make the ZIP of the source", "git", "archive", "--format=zip", f"--prefix=py-foliation-{VERSION}/",
+                  "--output", ZIP, "HEAD")
         if APPIMAGE in self.files:
             self.plan("Make the AppImage", "uv", "run", "python", "tools/bundle-appimage.py", "--output", OUT)
         if self.args.rpm:
@@ -341,7 +344,7 @@ class Release:
         a = self.args
         self.forges = [a.only] if a.only else ["github", "codeberg"]
         a.rpm = not a.no_rpm  # (el RPM firmado, siempre, salvo con --no-rpm)
-        self.files = [WHEEL, SDIST] + ([] if a.no_appimage else [APPIMAGE])
+        self.files = [WHEEL, SDIST, ZIP] + ([] if a.no_appimage else [APPIMAGE])
         if a.rpm:
             self.files += [rpm()]
         self.files += [PUBLIC_KEY]
@@ -363,9 +366,9 @@ class Release:
         self.run_plan()
 
     def clean_up(self):
-        """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh) and the source package, the newest
-        of each; the rest of build/release/ is deleted, as it is on the forges and on Zenodo."""
-        self.plan("Keep the source package in dist/, in place of older ones", sys.executable,
+        """Once all is published: dist/ keeps the RPM (copied by build-rpm.sh), the source package and the ZIP,
+        the newest of each; the rest of build/release/ is deleted, as it is on the forges and on Zenodo."""
+        self.plan("Keep the source package and the ZIP in dist/, in place of older ones", sys.executable,
                   "tools/release.py", "--keep-in-dist")
         self.plan("Delete what was published from build/ (only the RPM stays there)", "rm", "-rf", OUT,
                   "build/zenodo")
@@ -374,7 +377,8 @@ class Release:
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="tools/release.py",
                                      description=f"Publish {TAG} on GitHub and Codeberg, with the wheel, the source "
-                                                 "package, the AppImage and the RPM (also on Copr), all signed.")
+                                                 "package, the ZIP, the AppImage and the RPM (also on Copr), all "
+                                                 "signed.")
     notes = parser.add_mutually_exclusive_group()
     notes.add_argument("--notes", metavar="TEXT", help="the notes of a new release")
     notes.add_argument("--notes-file", metavar="FILE", help="the notes of a new release, from FILE")
@@ -402,8 +406,8 @@ def main(argv=None):
                         help="(the upload to Zenodo is made always now, unless --no-zenodo: kept "
                              "for older scripts)")
     parser.add_argument("--keep-in-dist", action="store_true",
-                        help="only copy the source package of build/release/ to dist/, in place of older ones "
-                             "(the release does it at the end)")
+                        help="only copy the source package and the ZIP of build/release/ to dist/, in place of older "
+                             "ones (the release does it at the end)")
     parser.add_argument("-n", "--dry-run", action="store_true", help="only show the commands")
     parser.add_argument("-y", "--yes", action="store_true", help="don't ask before running them")
     args = parser.parse_args(argv)
@@ -415,7 +419,7 @@ def main(argv=None):
 
 
 def keep_in_dist(root: Path = ROOT) -> int:
-    """Copies the source package of build/release/ to dist/, deleting their older versions there. Copias, no
+    """Copies the source package and the ZIP of build/release/ to dist/, deleting their older versions there. Copias, no
     movimientos: la publicación los borra de build/release/ después, con todo lo demás."""
     dist = root / "dist"
     dist.mkdir(exist_ok=True)

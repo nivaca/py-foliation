@@ -37,11 +37,12 @@ ruedas, AppImages y RPM, están en
   de pytest propio, tantos como procesadores haya, primero los más lentos.
   `tools/release.py` y el `%check` del RPM las corren así, y no en un
   solo pytest.
-- Aquí solo se guardan, en `dist/`, el RPM y el paquete fuente, el más nuevo
-  de cada uno: `tools/release.py` hace y firma la rueda, el paquete fuente,
-  la AppImage y `SHA256SUMS` en `build/release/`, y el depósito para Zenodo
+- Aquí solo se guardan, en `dist/`, el RPM, el paquete fuente y el ZIP, el
+  más nuevo de cada uno: `tools/release.py` hace y firma la rueda, el paquete
+  fuente, un ZIP del código (nuevo, `git archive` de la etiqueta, que se
+  publica con lo demás), la AppImage y `SHA256SUMS` en `build/release/`, y el depósito para Zenodo
   en `build/zenodo/`; los publica desde allí, copia el paquete fuente
-  (`.tar.gz`) a `dist/`, en lugar de los viejos, y al final borra ambas
+  (`.tar.gz`) y el ZIP a `dist/`, en lugar de los viejos, y al final borra ambas
   carpetas. `tools/bundle-appimage.py` escribe por omisión en
   `build/release/`; `packaging/build-rpm.sh` deja en `dist/` una copia del
   RPM.
