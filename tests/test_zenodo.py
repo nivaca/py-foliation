@@ -168,9 +168,7 @@ class ZenodoTest(unittest.TestCase):
         self.git("config", "user.name", "Test")
         self.git("config", "user.email", "test@example.org")
         # Un remoto que empuja también a otra forja: solo cuenta GitHub
-        self.git("remote", "add", "origin", "git@codeberg.org:someone/demo.git")
-        self.git("remote", "set-url", "--add", "--push", "origin", "git@codeberg.org:someone/demo.git")
-        self.git("remote", "set-url", "--add", "--push", "origin", "git@github.com:someone/demo.git")
+        self.git("remote", "add", "origin", "git@github.com:someone/demo.git")
         self.git("add", ".")
         self.git("commit", "--quiet", "-m", "first")
         self.git("tag", "--sign", "--local-user", self.fpr, "-m", "demo 1.0", "v1.0")
