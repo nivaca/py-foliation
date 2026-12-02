@@ -5,6 +5,7 @@ ruedas, AppImages y RPM, están en
 [GitHub](https://github.com/nivaca/py-foliation/releases).
 
 ## 1.0.4 — 2026-12-01
+
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
   no se mantiene al día, e `installers/install.py` busca la rueda solo en
   GitHub.

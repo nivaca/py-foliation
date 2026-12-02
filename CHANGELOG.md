@@ -5,6 +5,7 @@ AppImages and RPMs, are on
 [GitHub](https://github.com/nivaca/py-foliation/releases).
 
 ## 1.0.4 — 2026-12-01
+
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date, and `installers/install.py` looks for the wheel
   on GitHub only.
