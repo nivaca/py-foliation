@@ -307,7 +307,8 @@ def bundle(output: Path, python: Path | None = None, appimagetool: Path | None =
         subprocess.run([str(appimagetool.resolve()), "--no-appstream", "--comp", "zstd", str(appdir),
                         str(tmp_out)], check=True, env=env, stdout=subprocess.DEVNULL)
     os.replace(tmp_out, path)
-    smoke_test(path)
+    # (absoluta: la prueba corre la AppImage desde otra carpeta, y una ruta relativa como la de --output no se hallaba)
+    smoke_test(path.resolve())
     return path
 
 
