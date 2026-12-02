@@ -11,11 +11,11 @@ con py-foliation y todo lo que necesita instalado en él, PySide6 incluido para 
 de modo que corre en cualquier Linux reciente (glibc 2.34 o posterior: Ubuntu 22.04,
 Debian 12, Fedora 35 y posteriores) sin instalar nada.
 
-Abre la ventana; una orden de la línea de órdenes (show, set...), una opción o "cli"
-corren en cambio la línea de órdenes:
+Abre la ventana; una orden de la línea de comandos (show, set...), una opción o "cli"
+corren en cambio la línea de comandos:
 
     py-foliation.AppImage [file.pdf]                  la ventana
-    py-foliation.AppImage set in.pdf 1:r 9:D          la línea de órdenes
+    py-foliation.AppImage set in.pdf 1:r 9:D          la línea de comandos
     py-foliation.AppImage cli --help
 
 y lo mismo hace el nombre con que se la llama, si es un enlace llamado py-foliation o

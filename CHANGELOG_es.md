@@ -262,7 +262,7 @@ ruedas, AppImages y RPM, están en
 
 - El código se divide en módulos más pequeños (`numbers.py`, `files.py`,
   `gui/widgets.py`, `gui/thumbnails.py`), que comparten la línea de
-  órdenes y la ventana. Para el usuario no cambia nada.
+  comandos y la ventana. Para el usuario no cambia nada.
 
 ## 0.3 — 2026-11-12
 
@@ -297,7 +297,7 @@ ruedas, AppImages y RPM, están en
   documentos PDF, la numeración que un visor muestra para sus páginas.
   Lee y escribe el árbol `/PageLabels` y da el menor número de
   intervalos.
-- Línea de órdenes: `show` (con `--all`), `set` (intervalos como
+- Línea de comandos: `show` (con `--all`), `set` (intervalos como
   `PAGES:STYLE[:START[:PREFIX]]` o `--range`, `--keep`, `--remove`,
   `--in-place`), `clear` e `interface`.
 - Una ventana (`py-foliation-gui`): una tabla de intervalos que se editan

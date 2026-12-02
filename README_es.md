@@ -12,7 +12,7 @@ están.
 También puede añadir encabezados y pies a las páginas (la etiqueta de la
 página, su número, la fecha, números Bates o cualquier texto), y esos sí
 cambian las páginas. Tiene una ventana, para ver y editar las etiquetas página por página, y una
-línea de órdenes, para hacer lo mismo en scripts.
+línea de comandos, para hacer lo mismo en scripts.
 
 ## Instalación
 
@@ -31,12 +31,12 @@ funciona en Linux con glibc 2.34 o posterior (Ubuntu 22.04, Debian 12, Fedora
 ```bash
 chmod +x py-foliation-*-x86_64.AppImage
 ./py-foliation-*-x86_64.AppImage                    # la ventana
-./py-foliation-*-x86_64.AppImage show libro.pdf     # la línea de órdenes
+./py-foliation-*-x86_64.AppImage show libro.pdf     # la línea de comandos
 ./py-foliation-*-x86_64.AppImage cli --help         # la lista de órdenes
 ```
 
 Un primer argumento que sea una orden (`show`, `set`…), una opción o `cli`
-ejecuta la línea de órdenes; cualquier otra cosa, o nada, abre la ventana.
+ejecuta la línea de comandos; cualquier otra cosa, o nada, abre la ventana.
 Herramientas como AppImageLauncher o Gear Lever la añaden al menú de
 aplicaciones.
 
@@ -126,7 +126,7 @@ opciones:
 
 ```bash
 sh installers/install.sh --version 1.0.1     # una versión determinada
-sh installers/install.sh --no-gui            # solo la línea de órdenes (sin PySide6)
+sh installers/install.sh --no-gui            # solo la línea de comandos (sin PySide6)
 sh installers/install.sh --no-menu           # sin el acceso en el menú
 sh installers/install.sh --uninstall         # quitarlo
 python3 installers/install.py --from dist/py_foliation-1.0.1-py3-none-any.whl
@@ -145,7 +145,7 @@ Se necesitan Python 3.14 o posterior y [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/nivaca/py-foliation.git    # o https://codeberg.org/nivaca/py-foliation.git
 cd py-foliation
-uv sync --extra gui      # sin --extra gui, solo la línea de órdenes
+uv sync --extra gui      # sin --extra gui, solo la línea de comandos
 uv tool install '.[gui]' # opcional: py-foliation y py-foliation-gui disponibles en todas partes
 py-foliation-install     # opcional: añade la ventana al menú de aplicaciones
 ```
@@ -162,7 +162,7 @@ Ghostscript). py-foliation lo busca, como `pdf2iso` o
 abierto desde el menú del escritorio a menudo no tiene esas dos carpetas en
 su PATH. Si está en otra parte, se indica su ruta en *Ajustes ▸
 pdf2iso…*, que dice cuál se usará (queda como `pdfconform` en el
-archivo de configuración, que también lee la línea de órdenes). Un script
+archivo de configuración, que también lee la línea de comandos). Un script
 que no puede ejecutarse por sí mismo se ejecuta con `python3`. Sin él, esas
 opciones aparecen desactivadas y todo lo demás funciona.
 
@@ -237,7 +237,7 @@ la derecha, la página elegida.
 - **Archivo ▸ Etiquetas de una lista…** lee la etiqueta de cada página de un
   archivo de texto, una en cada línea, y **Guardar las etiquetas como
   lista…** escribe uno, para editarlo en cualquier editor u hoja de cálculo.
-- **Editar ▸ Copiar línea de órdenes** copia la orden que da las mismas
+- **Editar ▸ Copiar línea de comandos** copia la orden que da las mismas
   etiquetas a otro archivo.
 - **Páginas ▸ Encabezado y pie de página ▸ Añadir…** escribe un encabezado y
   un pie en las páginas, y **Páginas ▸ Marca de agua ▸ Añadir…** una marca de
@@ -267,9 +267,9 @@ la derecha, la página elegida.
 Los archivos protegidos con contraseña la piden, y conservan su protección al
 guardarlos.
 
-## La línea de órdenes
+## La línea de comandos
 
-![La línea de órdenes](https://raw.githubusercontent.com/nivaca/py-foliation/main/docs/img/cli_es.png)
+![La línea de comandos](https://raw.githubusercontent.com/nivaca/py-foliation/main/docs/img/cli_es.png)
 
     py-foliation show libro.pdf                     # los intervalos de etiquetas
     py-foliation show --all libro.pdf               # la etiqueta de cada página
@@ -364,7 +364,7 @@ archivo), `$pagelabel`, `$bookmark` (el marcador bajo el que está la página),
 como diga `--date-format`: `long`, `d/m/yy`, `dd/mm/yyyy`, `yyyy-mm-dd` …),
 `$shortdate`, `$time`, `$day`, `$month`, `$year`, `$shortyear`, `$hour`,
 `$longhour`, `$minute`, `$second`, `$ampm` y `$bates`; `$$` escribe un `$`. En
-la línea de órdenes, ese texto va entre comillas simples; si no, el shell
+la línea de comandos, ese texto va entre comillas simples; si no, el shell
 toma las variables como suyas:
 
     py-foliation header-footer libro.pdf --footer-center 'Página $pagelabel de $totalpages' \
@@ -516,7 +516,7 @@ La AppImage la hace `uv run python tools/bundle-appimage.py`, el RPM firmado
 `uv run python tools/release.py`, que firma cada archivo y la etiqueta (vea
 `packaging/COPR.org`); `--pypi` la
 sube además a PyPI. Las páginas de manual se hacen a partir de la ayuda de la
-línea de órdenes con `uv run python tools/manpage.py` (una prueba comprueba
+línea de comandos con `uv run python tools/manpage.py` (una prueba comprueba
 que estén al día).
 
 ## Licencia

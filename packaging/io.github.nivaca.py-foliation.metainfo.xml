@@ -44,7 +44,7 @@
       <li>Pages moved, deleted, duplicated, rotated, inserted (blank, or from another PDF), extracted or split, the labels following them or staying by position</li>
       <li xml:lang="es">Páginas movidas, borradas, duplicadas, giradas, insertadas (en blanco, o de otro PDF), extraídas o divididas, con las etiquetas siguiéndolas o quedándose por posición</li>
       <li>A command line with the same features, in English or Spanish</li>
-      <li xml:lang="es">Una línea de órdenes con las mismas funciones, en inglés o en español</li>
+      <li xml:lang="es">Una línea de comandos con las mismas funciones, en inglés o en español</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.nivaca.py-foliation.desktop</launchable>
