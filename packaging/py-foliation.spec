@@ -10,7 +10,7 @@
 # Build with packaging/build-rpm.sh, which makes the source tarball.
 
 Name:           py-foliation
-Version:        1.0.3
+Version:        1.0.4
 Release:        1%{?dist}
 Summary:        Change the page labels (the numbering a viewer shows) of PDF documents
 
@@ -99,6 +99,9 @@ export HOME="$PWD/check-home" PY_FOLIATION_CONFIG="$PWD/check-home/config" QT_QP
 %{zsh_completions_dir}/_py-foliation
 
 %changelog
+* Wed Dec 02 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.0.4-1
+- Spanish: línea de comandos, not línea de órdenes; Copr first in the release
+
 * Sun Nov 22 2026 Nicolas Vaughan <nicolasvaughan@proton.me> - 1.0.3-1
 - Every release signed: each file with its signature, SHA256SUMS and its
   signature, the public key, and a signed tag

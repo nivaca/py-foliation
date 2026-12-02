@@ -5,8 +5,7 @@ ruedas, AppImages y RPM, están en
 [Codeberg](https://codeberg.org/nivaca/py-foliation/releases) y
 [GitHub](https://github.com/nivaca/py-foliation/releases).
 
-## Sin publicar
-
+## 1.0.4 — 2026-12-01
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en
@@ -46,6 +45,8 @@ ruedas, AppImages y RPM, están en
   carpetas. `tools/bundle-appimage.py` escribe por omisión en
   `build/release/`; `packaging/build-rpm.sh` deja en `dist/` una copia del
   RPM.
+- En español, «línea de comandos» en lugar de «línea de órdenes», en la
+  interfaz y en la documentación.
 
 ## 1.0.3 — 2026-11-22
 

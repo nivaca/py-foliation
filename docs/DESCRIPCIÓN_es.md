@@ -1,4 +1,4 @@
-# py-foliation 1.0.3: descripción
+# py-foliation 1.0.4: descripción
 
 ## Análisis
 

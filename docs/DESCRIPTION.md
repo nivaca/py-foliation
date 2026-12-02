@@ -10,7 +10,7 @@ pages of the file.  Only the labels change; the pages themselves are left
 as they are.  Nicolas Vaughan made it in 2026.  It has a window, for
 seeing and editing the labels page by page, and a command line, for doing
 the same in scripts, in English or in Spanish.  Here I explain how it was
-made, in thirteen stages.
+made, in fourteen stages.
 
 py-foliation is free software, under the GNU General Public License,
 version 3 or later.  It is written in Python and relies on pikepdf
@@ -389,6 +389,15 @@ files.  A file changed after signing, or a published key that is not the
 one that signed, stops the release.  The tests sign with a key made for
 them, in a folder of their own, never with mine.  The same was done, at
 the same time, in py-imposition and py-pdftools.
+
+14. «Línea de comandos»
+-----------------------
+
+In Spanish, the command line is now «línea de comandos» everywhere, in the
+interface and in the documentation, never «línea de órdenes». The release
+script, at the same time, began sending the source RPM to Copr first, and
+waiting for its builds, which run the tests again on each Fedora: the tag
+and the releases on GitHub and then Codeberg come only once they pass.
 
 Testing
 -------
