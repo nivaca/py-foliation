@@ -20,8 +20,8 @@ It needs Python 3.14 or later, and only Python's standard library: install.sh
   ~/Library/Application Support/py-foliation (macOS), and
   %LOCALAPPDATA%\\py-foliation (Windows).
 * In it, py-foliation with the window (PySide6) and pikepdf, from pip: the
-  wheel of the latest release on GitHub (or Codeberg, if GitHub can't be
-  reached), of --version X, or the wheel or folder given with --from.
+  wheel of the latest release on GitHub, of --version X, or the wheel or
+  folder given with --from.
 * The commands py-foliation and py-foliation-gui: linked in ~/.local/bin
   (Linux, macOS), or their folder added to the user's PATH (Windows).
 * The window in the applications menu (py-foliation-install), unless
@@ -35,7 +35,6 @@ settings and profiles (on macOS, in the same folder as the environment) stay.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import shutil
 import subprocess
@@ -46,7 +45,6 @@ from pathlib import Path
 NAME = "py-foliation"
 MINIMUM = (3, 14)
 GITHUB = "https://github.com/nivaca/py-foliation"
-CODEBERG = "https://codeberg.org/nivaca/py-foliation"
 COMMANDS = ("py-foliation", "py-foliation-gui")
 AGENT = {"User-Agent": "py-foliation-installer"}
 
@@ -75,35 +73,27 @@ def wheel_name(version: str) -> str:
 
 
 def latest_version() -> str:
-    """The version of the latest release: GitHub's (where /releases/latest leads), or else Codeberg's."""
-    errors = []
+    """The version of the latest release on GitHub (where /releases/latest leads)."""
     try:
         request = urllib.request.Request(f"{GITHUB}/releases/latest", headers=AGENT, method="HEAD")
         with urllib.request.urlopen(request, timeout=30) as answer:
             tag = answer.geturl().rstrip("/").rsplit("/", 1)[-1]
-        if tag.startswith("v"):
-            return tag[1:]
-        errors.append(f"GitHub: no release ({answer.geturl()})")
     except OSError as e:
-        errors.append(f"GitHub: {e}")
-    try:
-        api = CODEBERG.replace("codeberg.org/", "codeberg.org/api/v1/repos/") + "/releases/latest"
-        with urllib.request.urlopen(urllib.request.Request(api, headers=AGENT), timeout=30) as answer:
-            return json.load(answer)["tag_name"].lstrip("v")
-    except (OSError, ValueError, KeyError) as e:
-        errors.append(f"Codeberg: {e}")
-    raise SystemExit("install.py: the latest release could not be found (" + "; ".join(errors) + ")")
+        raise SystemExit(f"install.py: the latest release could not be found (GitHub: {e})") from None
+    # Sin versión publicada, GitHub lleva a la lista de versiones, no a una etiqueta
+    if not tag.startswith("v"):
+        raise SystemExit(f"install.py: the latest release could not be found (GitHub: no release, {answer.geturl()})")
+    return tag[1:]
 
 
 def wheel_url(version: str) -> str:
-    """The wheel of VERSION: on GitHub, or on Codeberg if GitHub doesn't answer."""
-    for site in (GITHUB, CODEBERG):
-        url = f"{site}/releases/download/v{version}/{wheel_name(version)}"
-        try:
-            urllib.request.urlopen(urllib.request.Request(url, headers=AGENT, method="HEAD"), timeout=30).close()
-            return url
-        except OSError:
-            continue
+    """The wheel of VERSION, on GitHub."""
+    url = f"{GITHUB}/releases/download/v{version}/{wheel_name(version)}"
+    try:
+        urllib.request.urlopen(urllib.request.Request(url, headers=AGENT, method="HEAD"), timeout=30).close()
+        return url
+    except OSError:
+        pass
     raise SystemExit(f"install.py: there is no release {version} ({GITHUB}/releases)")
 
 

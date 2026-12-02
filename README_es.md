@@ -143,7 +143,7 @@ más: sus ajustes y perfiles se quedan.
 Se necesitan Python 3.14 o posterior y [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/nivaca/py-foliation.git    # o https://codeberg.org/nivaca/py-foliation.git
+git clone https://github.com/nivaca/py-foliation.git
 cd py-foliation
 uv sync --extra gui      # sin --extra gui, solo la línea de comandos
 uv tool install '.[gui]' # opcional: py-foliation y py-foliation-gui disponibles en todas partes
@@ -512,7 +512,7 @@ Las imágenes de este README las hace `uv run python tools/screenshots.py`
 `src/py_foliation/icons/py-foliation.svg`.
 
 La AppImage la hace `uv run python tools/bundle-appimage.py`, el RPM firmado
-`packaging/build-rpm.sh --sign`, y cada versión, en GitHub, Codeberg y Copr,
+`packaging/build-rpm.sh --sign`, y cada versión, en GitHub y Copr,
 `uv run python tools/release.py`, que firma cada archivo y la etiqueta (vea
 `packaging/COPR.org`); `--pypi` la
 sube además a PyPI. Las páginas de manual se hacen a partir de la ayuda de la

@@ -40,7 +40,7 @@ Desde la 1.0 las miniaturas las dibuja el renderizador de Qt, en un hilo de C++.
 
 ### Distribución
 
-La AppImage lleva su propio Python, con py-foliation, pikepdf y PySide6. Para Fedora hay un RPM firmado, hecho con el Python, pikepdf y PySide6 de Fedora. En `installers/`, `install.sh` e `install.ps1` buscan Python 3.14 o posterior y ejecutan `install.py`, que solo necesita la biblioteca estándar: hace un entorno propio en las carpetas del usuario, instala el wheel de la última versión y pone la ventana en el menú de aplicaciones. `tools/release.py` corre las pruebas, hace los paquetes y publica cada versión en GitHub, Codeberg y Copr.
+La AppImage lleva su propio Python, con py-foliation, pikepdf y PySide6. Para Fedora hay un RPM firmado, hecho con el Python, pikepdf y PySide6 de Fedora. En `installers/`, `install.sh` e `install.ps1` buscan Python 3.14 o posterior y ejecutan `install.py`, que solo necesita la biblioteca estándar: hace un entorno propio en las carpetas del usuario, instala el wheel de la última versión y pone la ventana en el menú de aplicaciones. `tools/release.py` corre las pruebas, hace los paquetes y publica cada versión en GitHub y Copr.
 
 ## Validación
 
@@ -52,6 +52,6 @@ Funciona en Linux. Necesita Python 3.14 o superior y pikepdf, y para la ventana 
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y uv, y con git. El icono se dibuja con Inkscape y las pruebas corren también en GitHub Actions. Las versiones se publican en GitHub, Codeberg y Copr con `tools/release.py`, y cada una se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar se comprueba cada firma con la clave pública que va con la versión.
+Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y uv, y con git. El icono se dibuja con Inkscape y las pruebas corren también en GitHub Actions. Las versiones se publican en GitHub y Copr con `tools/release.py`, y cada una se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar se comprueba cada firma con la clave pública que va con la versión.
 
 Desde el código fuente, `uv sync --extra gui` lo prepara; `py-foliation-gui` abre la ventana, `py-foliation` es la línea de comandos y `py-foliation-install` añade el acceso al menú de aplicaciones, con su icono. Los ajustes quedan en la carpeta de configuración del usuario (`~/.config/py-foliation/` en Linux).

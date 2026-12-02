@@ -2,10 +2,12 @@
 
 Los cambios notables de py-foliation. Las versiones publicadas, con sus
 ruedas, AppImages y RPM, están en
-[Codeberg](https://codeberg.org/nivaca/py-foliation/releases) y
 [GitHub](https://github.com/nivaca/py-foliation/releases).
 
 ## 1.0.4 — 2026-12-01
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día, e `installers/install.py` busca la rueda solo en
+  GitHub.
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en

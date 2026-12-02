@@ -30,7 +30,6 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/nivaca/py-foliation"
 Source = "https://github.com/nivaca/py-foliation"
-Mirror = "https://codeberg.org/nivaca/py-foliation"
 Issues = "https://github.com/nivaca/py-foliation/issues"
 Releases = "https://github.com/nivaca/py-foliation/releases"
 
